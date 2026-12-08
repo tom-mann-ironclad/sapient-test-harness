@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+### Security
+
+- Updated `serde_json` to 1.0.157 (RUSTSEC-2026-0649: deserializing
+  `RawValue` from a map skips JSON validation; RUSTSEC-2026-0650: parsing
+  a `Value` from untrusted input can overflow the stack;
+  RUSTSEC-2026-0659: a `bool` map key can produce a non-UTF-8 error
+  message), and replaced the yanked `pin-project-lite` 0.2.17 (a
+  dependency of `tokio`) with 0.2.19. `cargo audit` now reports no
+  warnings.
+
 ## 1.0.0-beta.9
 
 1.0.0-beta.8 was tagged but never released (its release build failed on
